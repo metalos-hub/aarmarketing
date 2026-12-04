@@ -134,7 +134,12 @@ tbody tr:hover{background:#f7f9fb}
 .bar{height:7px;border-radius:5px;background:#e9eef3;overflow:hidden}
 .fill{height:100%;border-radius:5px;background:var(--blue)}
 .fill.gray{background:#9babba}
-.status-count{text-align:right}
+.status-count{text-align:right;white-space:nowrap}
+.status-count small{color:var(--muted);font-size:11px;margin-left:6px}
+.bar-row{grid-template-columns:minmax(94px,105px) minmax(16px,1fr) 86px}
+.rate-caption,.rate-inline{display:block;color:var(--muted);font-size:11px;line-height:1.35;margin-top:2px}
+.sales-overview-grid small+small{margin-top:1px}
+@media(max-width:420px){.status-count small{margin-left:3px}.bar-row{gap:6px;grid-template-columns:minmax(85px,100px) minmax(16px,1fr) 78px}}
 .sales-box{display:flex;gap:13px;align-items:center;margin:10px 0}
 .sales-box strong{font-size:36px;line-height:1;color:var(--navy)}
 .sales-box p{font-size:12px;color:var(--muted)}
@@ -183,7 +188,7 @@ footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);display
 .sales-overview-grid b{display:block;font-weight:700;font-size:21px;line-height:1.22;margin:2px 0;font-variant-numeric:tabular-nums}
 .sales-overview-grid small{display:block;color:var(--muted);font-size:11px}
 .sales-shortcut small span{font-size:14px}
-@media(max-width:480px){.mast-actions{gap:7px}.agency{display:none}.sales-overview{padding:10px}.sales-overview-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.sales-shortcut{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;column-gap:6px;align-items:center}.sales-shortcut b{grid-column:2;grid-row:1/3}.sales-shortcut small{grid-column:1;grid-row:2}.sales-overview-grid>div{padding:7px}.sales-overview-grid b{font-size:18px}}
+@media(max-width:480px){.mast-actions{gap:7px}.agency{display:none}.sales-overview{padding:10px}.sales-overview-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.sales-shortcut{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;column-gap:6px;align-items:center}.sales-shortcut b{grid-column:2;grid-row:1/3}.sales-shortcut small{grid-column:1;grid-row:2}.sales-shortcut small+small{grid-row:3}.sales-overview-grid>div{padding:7px}.sales-overview-grid b{font-size:18px}}
 @media screen{
  html[data-theme="dark"]{color-scheme:dark;--paper:#0e141e;--surface:#162131;--ink:#f2f5f8;--muted:#b6c4d2;--line:#344457;--navy:#e7c78e;--blue:#ebc98d;--gold:#ebc98d;--green:#a6e0c4;--green-bg:#19352f;--red:#ffb3b7;--red-bg:#3a252d;--sand:#31291d}
  [data-theme="dark"] .masthead{background:linear-gradient(110deg,#121c2b,#1c2532);border-bottom:1px solid #334356}
@@ -278,7 +283,7 @@ footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);display
       <p class="metric-note">Leads e MQLs vêm dos cadastros conciliados com o CRM. Ordene a tabela pelos títulos das colunas.</p>
     </section>
   </div>
-  <div class="report-view" id="funnelView" data-view="funnel" hidden><section id="funil"><div class="section-head"><h2 tabindex="-1">Funil comercial</h2><small id="funnelSub">Etapas registradas no CRM</small></div><div class="status-grid"><div class="card"><h3>Distribuição por etapa atual</h3><div id="statusBars"></div><p class="metric-note">Etapas mutuamente exclusivas. Não é um funil acumulado de passagem histórica.</p></div><div class="card"><h3>Negócios e valor</h3><div class="sales-box"><strong id="salesCount">0</strong><p id="salesNote"></p></div><p class="metric-note">Valor dos negócios: <b id="revenue">não informado</b><br>CAC de mídia: <b id="cac">—</b></p><p class="metric-note">“Em contato” conta como MQL operacional neste relatório. Não equivale, por si só, a qualificação por orçamento, perfil ou intenção de compra.</p></div></div></section></div>
+  <div class="report-view" id="funnelView" data-view="funnel" hidden><section id="funil"><div class="section-head"><h2 tabindex="-1">Funil comercial</h2><small id="funnelSub">Etapas registradas no CRM</small></div><div class="status-grid"><div class="card"><h3>Distribuição por etapa atual</h3><div id="statusBars"></div><p class="metric-note">A porcentagem mostra a fatia dos leads captados no período em cada etapa do CRM.</p></div><div class="card"><h3>Negócios e valor</h3><div class="sales-box"><strong id="salesCount">0</strong><p id="salesNote"></p></div><p class="metric-note">Valor dos negócios: <b id="revenue">não informado</b><br>Taxa de venda dos leads: <b id="saleRate">—</b><br>CAC de mídia: <b id="cac">—</b></p><p class="metric-note">“Em contato” conta como MQL operacional neste relatório. Não equivale, por si só, a qualificação por orçamento, perfil ou intenção de compra.</p></div></div></section></div>
   <div class="report-view" id="planningView" data-view="planning" hidden><section id="planejamento" class="month-plan" aria-labelledby="planHeading"><div id="projecao-novembro" aria-hidden="true"></div><div class="month-plan-head"><h2 id="planHeading">Planejamento do mês</h2></div><div id="currentPlan"></div><div id="previousPlan"></div></section></div>
   <div class="report-view" id="methodsView" data-view="methods" hidden><section id="metodo"><div class="section-head"><h2>Critérios e fontes</h2><small id="methodsDate">Consulta de 04/12/2026</small></div><details class="definition-list"><summary>Como os indicadores são calculados</summary><div class="methods" id="methods"></div></details><details><summary>Cobertura, identificação e limites de comparação</summary><p id="coverage"></p><p id="conflict"></p><p id="comparison"></p><p>Setembro inclui R$ 1.422,43 em campanhas cuja praça não está identificada no contexto consultado. Elas permanecem no total da conta, na categoria “Não identificada”.</p><p>Nos recortes históricos de setembro, a coluna Conversões inclui GAds - generate_lead e 1 conversão Calls from ads em 30/09. Nos novos recortes, utiliza a coluna de conversões primárias aplicável a cada campanha; alterações nas metas podem mudar sua composição. Não utiliza “Todas as conversões” nem transforma microconversões em vendas.</p><p>Este arquivo contém dados agregados, sem nomes, telefones ou e-mails dos leads. Os filtros reorganizam o snapshot; o arquivo não atualiza a fonte automaticamente.</p></details><p class="metric-note">Fontes: <a id="sourceLink" target="_blank" rel="noopener">Urban — Leads e Conversões Offline Google Ads</a> · Google Ads, conta 7310866670, consulta somente leitura.</p></section></div>
   <footer><span>Urban Company · AAR Marketing</span><a href="#metodo" id="methodsLink">Critérios e fontes</a></footer>
@@ -291,6 +296,15 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const money=x=>x===null||x===undefined?'—':bf.format(x),number=x=>x===null||x===undefined?'n.d.':nf.format(x),dec=x=>x===null||x===undefined?'n.d.':df.format(x),percent=x=>x===null||x===undefined?'—':df.format(x*100)+'%';
 const METRICS=[['Investido','spend','money'],['Conversões (Google Ads)','conv','dec'],['Custo por conversão','costConv','money'],['Leads registrados','leads','number'],['Custo por lead','cpl','money'],['MQL','mql','number'],['Custo por MQL','cpmql','money'],['Taxa de MQL','mqlRate','pct'],['Negócios (vendas registradas)','sales','number'],['Valor dos negócios','revenue','money'],['CAC de mídia','cac','money']];
 const formats={money,number,dec,pct:percent};
+const ratio=(part,total)=>Number.isFinite(part)&&Number.isFinite(total)&&total>0?part/total:null;
+function percentNote(value,label){
+ return value===null||value===undefined?'':'<small class="rate-caption">'+percent(value)+' '+label+'</small>';
+}
+function percentagePoints(current,previous){
+ if(current==null||previous==null)return '';
+ const difference=(current-previous)*100;
+ return ' · '+(difference>0?'+':difference<0?'−':'')+df.format(Math.abs(difference))+' p.p.';
+}
 const pLabel={SEP:'Setembro completo',SEP_CRM:'24–30/09 · base disponível',SEP8:'01–08/09',OCT8:'01–08/10',CMP:'Comparar 01–08'};
 Object.assign(pLabel,{"WEEK_PREV_20261023_R20261031":"17–23/10 · semana anterior","WEEK_20261030":"24–30/10 · últimos 7 dias","MTD_20261030":"01–30/10 · outubro acumulado","WEEK_PREV_20261009":"03–09/10 · semana anterior","WEEK_20261016":"10–16/10 · últimos 7 dias","MTD_20261016":"01–16/10 · outubro acumulado","WCMP":"Comparar semanas · 03–16/10","WEEK_PREV_20261016_R20261024":"10–16/10 · semana anterior","WEEK_20261023":"17–23/10 · últimos 7 dias","MTD_20261023":"01–23/10 · outubro acumulado","WCMP_20261023":"Comparar 7 dias","PREV15_20261008":"24/09–08/10 · 15 dias anteriores","CUR15_20261023":"09–23/10 · últimos 15 dias","CMP15_20261023":"Comparar 15 dias","MTD_PREV_20260923":"01–23/09 · mês anterior","MCMP_20261023":"Comparar mês"});
 Object.assign(pLabel, Object.fromEntries(DATA.periods.filter(p => p.label).map(p => [p.key, p.label])));
@@ -299,7 +313,8 @@ const comparison=()=>state.compare?(comparisons[state.period]||null):null;
 const selectedPeriod=()=>state.period;
 const snapshotDate=p=>{const s=DATA.periods.find(x=>x.key===p)?.snapshot||DATA.methods.date;const [y,m,d]=s.split('-');return d+'/'+m+'/'+y};
 function metric(p,city=state.city){return DATA.metrics.find(x=>x.period===p&&x.city===city)}
-function fmt(x,key,type){if(x[key]===null&&['leads','mql','sales','cpl','cpmql','mqlRate','cac'].includes(key)&&x.leads===null)return 'n.d.';return formats[type](x[key])}
+function metricValue(x,key){return key==='salesRate'?ratio(x.sales,x.leads):x[key]}
+function fmt(x,key,type){const val=metricValue(x,key);if(val==null&&['leads','mql','sales','cpl','cpmql','mqlRate','salesRate','cac'].includes(key)&&x.leads===null)return 'n.d.';return formats[type](val)}
 function delta(a,b){return b?df.format((a/b-1)*100)+'%':'n.d.'}
 function kpi(label,value,sub,more,gold){return '<div class="card"><div class="kpi-label">'+label+'</div><div class="kpi-value '+(gold?'gold':'')+'">'+value+'</div><div class="kpi-sub">'+sub+'</div>'+(more?'<div class="delta">'+more+'</div>':'')+'</div>'}
 function card(tag,title,body){return '<article class="card reading"><div class="tag">'+tag+'</div><h3>'+title+'</h3><p>'+body+'</p></article>'}
@@ -315,9 +330,9 @@ const arrow=movement>0?'↑':'↓';
 const good=direction==='lower'?movement<0:movement>0;
 return {text:arrow+' '+amount,meaning:good?'Melhorou':'Piorou',cls:good?'good':'bad'};
 }
-function compareKpi(label,current,previous,type,direction='higher',mode='relative'){
+function compareKpi(label,current,previous,type,direction='higher',mode='relative',context=''){
 const t=trendInfo(current,previous,direction,mode);
-return '<div class="card"><div class="kpi-label">'+label+'</div><div class="kpi-value">'+formats[type](current)+'</div><div class="kpi-sub">Anterior: '+formats[type](previous)+'</div><div class="kpi-trend '+t.cls+'"><span>'+t.text+'</span><span class="meaning">'+t.meaning+'</span></div></div>';
+return '<div class="card"><div class="kpi-label">'+label+'</div><div class="kpi-value">'+formats[type](current)+'</div><div class="kpi-sub">Anterior: '+formats[type](previous)+'</div><div class="kpi-trend '+t.cls+'"><span>'+t.text+'</span><span class="meaning">'+t.meaning+'</span></div>'+context+'</div>';
 }
 function comparisonVerdict(current,previous){
 if(previous.leads===null||current.leads===null){
@@ -354,7 +369,11 @@ const metricByKey=new Map(METRICS.map(entry=>[entry[1],entry]));
 const coveredSpendMetric=['Investido no intervalo do CRM','coveredSpend','money'];
 function periodMetrics(){
  const p=DATA.periods.find(item=>item.key===state.period);
- return p?.crmStart&&p.crmStart>p.start?[METRICS[0],coveredSpendMetric,...METRICS.slice(1)]:METRICS;
+ return METRICS.flatMap(entry=>{
+  if(entry[1]==='spend'&&p?.crmStart&&p.crmStart>p.start)return [entry,coveredSpendMetric];
+  if(entry[1]==='sales')return [entry,['Taxa de venda dos leads','salesRate','pct']];
+  return [entry];
+ });
 }
 const compactFields=['spend','leads','cpl','mql','cpmql','sales'];
 let chartMode='volume';
@@ -364,11 +383,15 @@ const displayCity=()=>state.city==='Total'?'Todas as praças':cityTitle(state.ci
 const scopeLabel=()=>pLabel[state.period]+' · '+displayCity();
 
 function renderCityTable(){
- const cmp=comparison(), keys=state.city==='Total'?cityNames:[state.city];
+ const cmp=comparison(), keys=state.city==='Total'?cityNames:[state.city], account=metric(state.period,'Total');
  const rows=keys.map(city=>[city,metric(state.period,city),cmp?metric(cmp.previous,city):null])
   .filter(([,current,previous])=>current&&(current.spend||current.conv||current.leads||previous?.spend||previous?.conv||previous?.leads));
  const th='<thead><tr><th scope="col">Praça</th><th scope="col">Leads</th><th scope="col">MQL</th><th scope="col">CPL</th></tr></thead>';
- const td=(current,previous,key)=>{const [, ,type]=metricByKey.get(key);return '<td><b>'+fmt(current,key,type)+'</b>'+(previous?'<small>Ant. '+fmt(previous,key,type)+'</small>':'')+'</td>';};
+ const td=(current,previous,key)=>{
+  const [, ,type]=metricByKey.get(key);
+  const share=key==='leads'?percentNote(ratio(current.leads,account.leads),'do total da conta'):key==='mql'?percentNote(current.mqlRate,'dos leads da praça'):'';
+  return '<td><b>'+fmt(current,key,type)+'</b>'+share+(previous?'<small>Ant. '+fmt(previous,key,type)+'</small>':'')+'</td>';
+ };
  const body=rows.map(([city,current,previous])=>'<tr><td><button data-city="'+esc(city)+'" type="button" class="link-btn" aria-label="Campanhas de '+esc(cityTitle(city))+'">'+esc(cityTitle(city))+' ↗</button></td>'+['leads','mql','cpl'].map(key=>td(current,previous,key)).join('')+'</tr>').join('');
  document.getElementById('cityTable').innerHTML=th+'<tbody>'+(body||'<tr><td colspan="4" class="muted">Nenhum resultado no recorte.</td></tr>')+'</tbody>';
  document.getElementById('cityReset').hidden=state.city==='Total';
@@ -399,7 +422,7 @@ function campaignRows(){
   .map(c=>c.costConv===undefined?{...c,costConv:c.conv?c.spend/c.conv:null}:c)
   .sort((a,b)=>{
     if(state.sort==='name'||state.sort==='city')return String(a[state.sort]).localeCompare(String(b[state.sort]),'pt-BR')*state.dir;
-    const x=a[state.sort],y=b[state.sort];
+    const x=metricValue(a,state.sort),y=metricValue(b,state.sort);
     if(x==null)return y==null?0:1;
     if(y==null)return -1;
     return (x-y)*state.dir;
@@ -419,7 +442,7 @@ function renderCampaigns(){
  let out='<thead><tr>'+th('name','Campanha')+th('city','Praça')+fields.map(([label,key])=>th(key,label)).join('')+'</tr></thead><tbody>';
  for(const c of list){
   const past=prev.get(c.id);
-  out+='<tr><td class="campaign-name">'+esc(c.name)+'<span class="campaign-id">'+esc(c.id)+'</span></td><td>'+esc(cityTitle(c.city))+'</td>'+fields.map(([,key,type])=>'<td>'+fmt(c,key,type)+(past&&['leads','mql'].includes(key)?'<small class="campaign-comparison">Ant. '+fmt(past,key,type)+'</small>':'')+'</td>').join('')+'</tr>';
+  out+='<tr><td class="campaign-name">'+esc(c.name)+'<span class="campaign-id">'+esc(c.id)+'</span></td><td>'+esc(cityTitle(c.city))+'</td>'+fields.map(([,key,type])=>'<td>'+fmt(c,key,type)+(!campaignFilters.full&&key==='mql'?percentNote(c.mqlRate,'dos leads'):'')+(past&&['leads','mql'].includes(key)?'<small class="campaign-comparison">Ant. '+fmt(past,key,type)+'</small>':'')+'</td>').join('')+'</tr>';
  }
  if(!list.length)out+='<tr><td colspan="'+(fields.length+2)+'" class="muted">Nenhuma campanha corresponde aos filtros.</td></tr>';
  document.getElementById('campaignTable').innerHTML=out+'</tbody>';
@@ -429,10 +452,13 @@ function renderCampaigns(){
 }
 function renderStages(){
 const p=selectedPeriod(),m=metric(p);
-if(!DATA.periods.find(x=>x.key===p).crm){document.getElementById('statusBars').innerHTML='<p class="muted">Distribuição comercial n.d. nesta janela. Use 24–30/09 ou 01–08/10.</p>';document.getElementById('salesCount').textContent='n.d.';document.getElementById('salesNote').textContent='Base comercial indisponível para o período inteiro.';document.getElementById('cac').textContent='n.d.';document.getElementById('revenue').textContent='n.d.';return;}
+if(!DATA.periods.find(x=>x.key===p).crm){document.getElementById('statusBars').innerHTML='<p class="muted">Distribuição comercial n.d. nesta janela. Use 24–30/09 ou 01–08/10.</p>';document.getElementById('salesCount').textContent='n.d.';document.getElementById('salesNote').textContent='Base comercial indisponível para o período inteiro.';document.getElementById('cac').textContent='n.d.';document.getElementById('revenue').textContent='n.d.';document.getElementById('saleRate').textContent='n.d.';return;}
 const counts=DATA.statuses.find(x=>x.period===p&&x.city===state.city)?.counts||{};
 const labels=['Novo','Em contato','Qualificado','Visita agendada','Visita realizada','Proposta','Vendido','Perdido'];
-document.getElementById('statusBars').innerHTML=labels.map(label=>{const n=counts[label]||0,w=m.leads?n/m.leads*100:0,gray=['Novo','Perdido'].includes(label);return '<div class="bar-row"><span>'+label+'</span><div class="bar"><div class="fill '+(gray?'gray':'')+'" style="width:'+w+'%"></div></div><span class="status-count">'+n+'</span></div>'}).join('');
+document.getElementById('statusBars').innerHTML=labels.map(label=>{
+ const n=counts[label]||0,pct=ratio(n,m.leads),width=(pct??0)*100,gray=['Novo','Perdido'].includes(label);
+ return '<div class="bar-row"><span>'+label+'</span><div class="bar" aria-hidden="true"><div class="fill '+(gray?'gray':'')+'" style="width:'+width+'%"></div></div><span class="status-count"><b>'+number(n)+'</b><small>'+percent(pct)+'</small></span></div>';
+}).join('');
 document.getElementById('salesCount').textContent=number(m.sales);
 document.getElementById('salesNote').textContent=p==='ALL_PERIOD'
  ?'Vendas dos leads identificados desde '+reportDate(DATA.periods.find(item=>item.key===p).crmStart)+', início da cobertura comercial. O CAC usa o investimento nesse mesmo intervalo.'
@@ -441,6 +467,7 @@ document.getElementById('salesNote').textContent=p==='ALL_PERIOD'
  :'Vendas registradas na base para os leads deste período. Não comprova ausência de vendas fora da planilha.';
 document.getElementById('cac').textContent=m.sales?money(m.cac):'— sem venda registrada';
 document.getElementById('revenue').textContent=m.revenue===null?'não informado':money(m.revenue);
+document.getElementById('saleRate').textContent=percent(ratio(m.sales,m.leads));
 }
 function renderReadings(){
 const p=selectedPeriod(),m=metric(p);let h='';
@@ -490,14 +517,19 @@ function render(){
  coverage.textContent=splitCoverage?'Mídia de '+reportDate(info.start)+' a '+reportDate(info.end)+'. CRM de '+reportDate(info.crmStart)+' a '+reportDate(info.end)+'. CPL, custo por MQL e CAC usam apenas o investimento no intervalo coberto pelo CRM.':partial?'A base comercial começa em 24/09. Os recortes sem cobertura completa exibem apenas dados de mídia.':'';
  document.getElementById('overviewSub').textContent=scopeLabel();
  document.getElementById('funnelSub').textContent=scopeLabel();
- let out=kpi('Investimento',money(m.spend),a?'Anterior: '+money(a.spend):dec(m.conv)+' conversões no Google Ads','');
+ const change=a?ratio(m.spend-a.spend,a.spend):null;
+ const changeLabel=change===null?'':(change>0?'+':change<0?'−':'')+percent(Math.abs(change))+' de investimento';
+ let out=kpi('Investimento',money(m.spend),a?'Anterior: '+money(a.spend):dec(m.conv)+' conversões no Google Ads',changeLabel);
  const fields=[
    ['Leads','leads','number','higher','Cadastros conciliados'],
    ['MQL','mql','number','higher',m.mqlRate==null?'Etapa atual no CRM':percent(m.mqlRate)+' dos leads'],
    ['Custo por lead','cpl','money','lower','Investimento ÷ leads'],
    ['Custo por MQL','cpmql','money','lower','Investimento ÷ MQL']
  ];
- for(const [label,key,type,direction,sub] of fields)out+=a?compareKpi(label,m[key],a[key],type,direction):kpi(label,fmt(m,key,type),sub,'',key==='mql');
+ for(const [label,key,type,direction,sub] of fields){
+  const context=key==='mql'?percentNote(m.mqlRate,'dos leads'+percentagePoints(m.mqlRate,a?.mqlRate)):'';
+  out+=a?compareKpi(label,m[key],a[key],type,direction,'relative',context):kpi(label,fmt(m,key,type),sub,'',key==='mql');
+ }
  document.getElementById('kpis').innerHTML=out;
  const verdict=document.getElementById('comparisonVerdict');
  verdict.hidden=!a;
@@ -630,7 +662,7 @@ function renderPlanning(){
     '<details id="currentPlanDetail"><summary>Ver verba por praça e projeção</summary><div class="plan-detail"><div class="plan-allocations">'+plan.allocations.map(a=>'<span><b>'+esc(a.name)+' · '+money(a.amount)+'</b> · '+esc(a.note)+'</span>').join('')+'</div>'+
     '<p>'+esc(plan.scope)+(actual?' Saldo de mídia: <b>'+money(plan.budget-actual.spend)+'</b>. CPL até '+esc(cutoff)+': <b>'+money(actual.leads?actual.spend/actual.leads:null)+'</b>.':'')+'</p>'+
     '<div class="table-wrap plan-table"><table><thead><tr><th>Indicador</th><th>Realizado'+(cutoff?' até '+esc(cutoff):'')+'</th><th>Projeção do mês</th></tr></thead><tbody>'+
-    planMetrics.map(([key,label,projectKey])=>'<tr><td>'+esc(label)+'</td><td>'+number(key==='lead'?actual?.leads:active?.[key])+'</td><td>'+(plan.estimate?.[projectKey]==null?'—':number(plan.estimate[projectKey]))+'</td></tr>').join('')+
+    planMetrics.map(([key,label,projectKey])=>'<tr><td>'+esc(label)+'</td><td>'+number(key==='lead'?actual?.leads:active?.[key])+percentNote(ratio(key==='lead'?actual?.leads:active?.[key],plan.estimate?.[projectKey]),'da projeção')+'</td><td>'+(plan.estimate?.[projectKey]==null?'—':number(plan.estimate[projectKey]))+'</td></tr>').join('')+
     '</tbody></table></div>'+calendarNote(month)+'<p>'+esc(plan.baseline)+'</p><p>'+esc(planMethods)+(active?'':' Os marcos comerciais dependem da data de atualização do planejamento.')+'</p></div></details>';
  }
  const last=Object.keys(DATA.planning?.previous||{}).filter(k=>k<month).sort().at(-1);
@@ -640,7 +672,7 @@ function renderPlanning(){
  past.innerHTML='<details id="previousPlanDetail"><summary>Fechamento · '+esc(capital(euroMonth(last)))+'</summary><div class="plan-detail">'+
    '<p><b>'+money(total.spend)+'</b> investidos de '+money(close.budget)+' planejados · CPL de <b>'+money(total.cpl)+'</b>.</p>'+
    '<div class="table-wrap plan-table"><table><thead><tr><th>Indicador</th><th>Realizado</th><th>Referência</th><th>Faixa</th><th>Situação</th></tr></thead><tbody>'+
-   planMetrics.map(([key,label])=>{const result=close.counts[key],reference=close.targets[key],reached=result>=reference;return '<tr><td>'+esc(label)+'</td><td>'+number(result)+'</td><td>'+number(reference)+'</td><td>'+esc(close.ranges[key])+'</td><td class="'+(reached?'plan-met':'plan-below')+'">'+(key==='sale'?'Em acompanhamento':result>reference?'Acima da referência':reached?'Referência atingida':'Abaixo da referência')+'</td></tr>'}).join('')+
+   planMetrics.map(([key,label])=>{const result=close.counts[key],reference=close.targets[key],reached=result>=reference;return '<tr><td>'+esc(label)+'</td><td>'+number(result)+percentNote(ratio(result,reference),'da referência')+'</td><td>'+number(reference)+'</td><td>'+esc(close.ranges[key])+'</td><td class="'+(reached?'plan-met':'plan-below')+'">'+(key==='sale'?'Em acompanhamento':result>reference?'Acima da referência':reached?'Referência atingida':'Abaixo da referência')+'</td></tr>'}).join('')+
    '</tbody></table></div><p>Etapas consultadas em '+esc(close.consulted)+'. Vendas de leads captados no mês podem ser registradas após o fechamento. '+esc(planMethods)+'</p>'+calendarNote(last)+'</div></details>';
 }
 renderPlanning();
@@ -705,7 +737,8 @@ document.getElementById('campaignTable').onclick=event=>{
 };
 const csvText=value=>/^[\s]*[=+\-@]/.test(value)?'\u0027'+value:value;
 document.getElementById('campaignCsv').onclick=()=>{
- const fields=campaignFields(),previous=previousCampaigns(),cmp=comparison();
+ const fields=campaignFilters.full?campaignFields():campaignFields().flatMap(entry=>entry[1]==='mql'?[entry,metricByKey.get('mqlRate')]:[entry]);
+ const previous=previousCampaigns(),cmp=comparison();
  const priorCols=cmp?['Leads anteriores','MQL anteriores']:[];
  const rows=[['Campanha','ID','Praça',...fields.map(([label])=>label),...priorCols]];
  for(const campaign of campaignRows()){
@@ -735,9 +768,9 @@ function renderSalesOverview(){
  const saleText=n=>number(n)+' '+(n===1?'venda':'vendas');
  const todayLabel=closed===null?'Sem cobertura comercial':crmStart!==p.start||knownEnd!==p.end?'CRM de '+reportDate(crmStart)+' a '+reportDate(knownEnd):'Pela data de venda no CRM';
  document.getElementById('salesOverview').innerHTML=
-  '<div><span>Vendas dos leads captados</span><b>'+(m.sales===null?'n.d.':saleText(m.sales))+'</b><small>'+(m.sales?esc(valueLabel):'Por data de captação')+'</small></div>'+
+  '<div><span>Vendas dos leads captados</span><b>'+(m.sales===null?'n.d.':saleText(m.sales))+'</b><small>'+(m.sales?esc(valueLabel):'Por data de captação')+'</small>'+percentNote(ratio(m.sales,m.leads),'dos leads captados')+'</div>'+
   '<div><span>Vendas fechadas no período</span><b>'+(closed===null?'n.d.':saleText(closed))+'</b><small>'+esc(todayLabel)+'</small></div>'+
-  (october?'<button id="octoberSalesShortcut" type="button" class="sales-shortcut"><span>Outubro completo · todas as praças</span><b>'+saleText(october.sales)+'</b><small>'+money(october.revenue)+' em negócios <span aria-hidden="true">→</span></small></button>':'');
+  (october?'<button id="octoberSalesShortcut" type="button" class="sales-shortcut"><span>Outubro completo · todas as praças</span><b>'+saleText(october.sales)+'</b><small>'+money(october.revenue)+' em negócios <span aria-hidden="true">→</span></small>'+percentNote(ratio(october.sales,october.leads),'dos leads captados')+'</button>':'');
 }
 document.getElementById('salesOverview').onclick=event=>{
  if(!event.target.closest('#octoberSalesShortcut'))return;
